@@ -1,0 +1,179 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #050506;
+  touch-action: none;
+  user-select: none;
+}
+body[data-theme="paper"] { background: #f2f2f2; }
+
+#portrait { position: fixed; inset: 0; display: block; cursor: crosshair; }
+
+#welcome {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  font: 15px/1.6 ui-monospace, Menlo, monospace;
+  color: #e9e9e9;
+}
+#welcome[hidden], #toast[hidden] { display: none; }
+#welcome h1 { font-size: 28px; letter-spacing: 0.08em; }
+#welcome .small { color: #888; font-size: 13px; }
+.button {
+  margin-top: 8px;
+  padding: 10px 22px;
+  border: 1px solid #e9e9e9;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.button:hover { background: #e9e9e9; color: #000; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-width: min(640px, 92vw);
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: rgba(20, 20, 20, 0.88);
+  color: #eee;
+  font: 13px/1.5 ui-monospace, Menlo, monospace;
+}
+#toast pre { margin-top: 8px; padding: 8px; background: #000; border-radius: 6px; white-space: pre-wrap; user-select: text; }
+
+/* ADVANCED ASCII STUDIO PANEL */
+
+.ascii-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 290px;
+    padding: 22px;
+    z-index: 9999;
+    color: #ffffff;
+    background: rgba(15, 15, 30, 0.88);
+    border: 1px solid rgba(150, 110, 255, 0.35);
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    font-family: Arial, sans-serif;
+}
+
+.ascii-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.ascii-panel-header h2 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: 2px;
+    color: #b99aff;
+}
+
+.ascii-panel-header p {
+    color: #aaa;
+    font-size: 11px;
+    margin: 6px 0 0;
+}
+
+.ascii-live {
+    color: #5cffb0;
+    font-size: 11px;
+}
+
+.ascii-control {
+    margin-bottom: 17px;
+}
+
+.ascii-control label {
+    display: flex;
+    justify-content: space-between;
+    color: #ddd;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.ascii-control select {
+    width: 100%;
+    padding: 11px;
+    color: white;
+    background: #25213a;
+    border: 1px solid #51436f;
+    border-radius: 9px;
+    outline: none;
+}
+
+.ascii-control input {
+    width: 100%;
+    accent-color: #a879ff;
+    cursor: pointer;
+}
+
+.ascii-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.ascii-buttons button {
+    padding: 11px 7px;
+    color: white;
+    background: linear-gradient(135deg, #7045d8, #a34ce0);
+    border: none;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.ascii-buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px #8c55d866;
+}
+
+.ascii-buttons .reset-btn {
+    grid-column: span 2;
+    background: #343044;
+}
+
+.ascii-shortcuts {
+    color: #999;
+    font-size: 10px;
+    line-height: 1.6;
+    margin: 17px 0 0;
+}
+
+@media (max-width: 600px) {
+    .ascii-panel {
+        top: auto;
+        bottom: 12px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-height: 45vh;
+        overflow-y: auto;
+        padding: 15px;
+    }
+
+    .ascii-panel-header {
+        margin-bottom: 14px;
+    }
+
+    .ascii-control {
+        margin-bottom: 12px;
+    }
+}

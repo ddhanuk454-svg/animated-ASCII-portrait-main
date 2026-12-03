@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Animated ASCII Portrait</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
+
+  <!-- Shown only when no photo is embedded yet -->
+  <div id="welcome" hidden>
+    <h1>Animated ASCII Portrait</h1>
+    <p>Turn any photo into a living, breathing portrait made of characters.<br />
+       Your photo stays on your computer: nothing is uploaded.</p>
+    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden /></label>
+    <p class="small">or drop one anywhere on this page</p>
+  </div>
+
+  <div id="toast" hidden></div>
+  <!-- ADVANCED ASCII CONTROL PANEL -->
+<div class="ascii-panel" id="asciiPanel">
+    <div class="ascii-panel-header">
+        <div>
+            <h2>ASCII STUDIO</h2>
+            <p>Advanced Portrait Controls</p>
+        </div>
+        <span class="ascii-live">● LIVE</span>
+    </div>
+
+    <div class="ascii-control">
+        <label>Visual Filter</label>
+        <select id="asciiFilter">
+            <option value="none">Normal</option>
+            <option value="neon">Neon Glow</option>
+            <option value="cyber">Cyberpunk</option>
+            <option value="retro">Retro</option>
+            <option value="mono">Monochrome</option>
+            <option value="vintage">Vintage</option>
+        </select>
+    </div>
+
+    <div class="ascii-control">
+        <label>Brightness <span id="brightnessValue">100%</span></label>
+        <input type="range" id="asciiBrightness" min="50" max="180" value="100">
+    </div>
+
+    <div class="ascii-control">
+        <label>Contrast <span id="contrastValue">100%</span></label>
+        <input type="range" id="asciiContrast" min="50" max="200" value="100">
+    </div>
+
+    <div class="ascii-control">
+        <label>Saturation <span id="saturationValue">100%</span></label>
+        <input type="range" id="asciiSaturation" min="0" max="200" value="100">
+    </div>
+
+    <div class="ascii-buttons">
+        <button id="asciiTheme">Switch Theme</button>
+        <button id="asciiReplay">Replay</button>
+        <button id="asciiSave">Download PNG</button>
+        <button id="asciiFullscreen">Fullscreen</button>
+        <button id="asciiReset" class="reset-btn">Reset All</button>
+    </div>
+
+    <p class="ascii-shortcuts">
+        Shortcuts: T = Theme | R = Replay | S = Save | C = Calibrate
+    </p>
+</div>
+
+  <script src="portrait.js"></script>
+  <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="animated-ascii.js"></script>
+
+</body>
+</html>
